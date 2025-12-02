@@ -146,22 +146,15 @@ class Score:
     def __init__(self):
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         self.score = 0
-        self.img = self.fonto.render(str(self.score), 0, (255, 255, 255))
-        self.vx,self.vy = 100,50  # 文字を画面左下に表示
+        self.pos = 100,HEIGHT-50  # 文字を画面左下に表示
 
     def update(self, screen: pg.Surface):
         """
         爆弾を速度ベクトルself.vx, self.vyに基づき移動させる
         引数 screen：画面Surface
         """
-        yoko, tate = check_bound(self.rct)
-        if not yoko:
-            self.vx *= -1
-        if not tate:
-            self.vy *= -1
-        self.rct.move_ip(self.vx, self.vy)
-        text = self.fonto.render("スコア:" + str(self.score), 0, (255, 255, 255))
-        screen.blit(text, [10, 10])
+        text = self.fonto.render("スコア:" + str(self.score), 0, (0, 0, 255))
+        screen.blit(text, self.pos)
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
@@ -206,6 +199,7 @@ def main():
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
+        score.update(screen)
         if beam is not None:  # ビームが存在していたら
             beam.update(screen)
         for bomb in bombs:  # 爆弾が存在していたら
