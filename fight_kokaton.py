@@ -1,3 +1,4 @@
+import math
 import os
 import random
 import sys
@@ -56,6 +57,7 @@ class Bird:
         self.img = __class__.imgs[(+5, 0)]
         self.rct: pg.Rect = self.img.get_rect()
         self.rct.center = xy
+        self.dire = (+5,0)  # 初期方向右
 
     def change_img(self, num: int, screen: pg.Surface):
         """
@@ -82,6 +84,7 @@ class Bird:
             self.rct.move_ip(-sum_mv[0], -sum_mv[1])
         if not (sum_mv[0] == 0 and sum_mv[1] == 0):
             self.img = __class__.imgs[tuple(sum_mv)]
+            self.dire = tuple(sum_mv)
         screen.blit(self.img, self.rct)
 
 
@@ -99,6 +102,16 @@ class Beam:
         self.rct.centery = bird.rct.centery  # ビームの中心縦座標 = こうかとんの中心縦座標
         self.rct.left = bird.rct.right  # ビームの左座標 = こうかとんの右座標
         self.vx, self.vy = +5, 0
+        self.vx, self.vy = bird.dire  # こうかとんの向きにビームの速度ベクトルを合わせる
+        t = math.atan2(-self.vy,self.vx)  # 速度ベクトルの角度を求める
+        deg = math.degrees(t)  # ラジアンを度に変換
+        self.img = pg.transform.rotozoom(self.img, -deg, 1.0)  # ビーム画像を回転
+        self.rct = self.img.get_rect()
+        bw, bh = self.rct.size
+        self.rct.centerx = bird.rct.centerx + bw*self.vx/5
+        self.rct.centery = bird.rct.centery + bh*self.vy/5
+         
+        
 
     def update(self, screen: pg.Surface):
         """
