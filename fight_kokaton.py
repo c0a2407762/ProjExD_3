@@ -167,13 +167,16 @@ def main():
     clock = pg.time.Clock()
     tmr = 0
     score = Score()
+    beam_l = []  # ビーム空リスト
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 return
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 # スペースキー押下でBeamクラスのインスタンス生成
-                beam = Beam(bird)  # ビームの初期設定ができる          
+                beam = Beam(bird)  # ビームの初期設定ができる
+                beam_l.append(beam)  # ビームリストに追加
+
         screen.blit(bg_img, [0, 0])
         
         for b, bomb in enumerate(bombs):
@@ -188,15 +191,16 @@ def main():
                 return
         
         for b, bomb in enumerate(bombs):
-            if beam is not None:
-                if beam.rct.colliderect(bomb.rct):
-                    beam = None
-                    bombs[b] = None  # ビームと爆弾を消す
-                    score.score += 1  # スコアを1点加算
+            for i, beam in enumerate(beam_l):
+                if beam is not None:
+                    if beam.rct.colliderect(bomb.rct):
+                        beam_l[i] = None
+                        bombs[b] = None  # ビームと爆弾を消す
+                        score.score += 1  # スコアを1点加算
                     bird.change_img(6, screen)
                     pg.display.update()
         bombs = [bomb for bomb in bombs if bomb is not None]
-
+        beam_l = [beam for beam in beam_l if beam is not None]
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         score.update(screen)
