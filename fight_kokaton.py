@@ -197,14 +197,15 @@ def main():
                         beam_l[i] = None
                         bombs[b] = None  # ビームと爆弾を消す
                         score.score += 1  # スコアを1点加算
-                    bird.change_img(6, screen)
-                    pg.display.update()
+                        bird.change_img(6, screen)
+                        pg.display.update()
         bombs = [bomb for bomb in bombs if bomb is not None]
         beam_l = [beam for beam in beam_l if beam is not None]
+
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         score.update(screen)
-        if beam is not None:  # ビームが存在していたら
+        for beam in beam_l:  # ビームが存在していたら
             beam.update(screen)
         for bomb in bombs:  # 爆弾が存在していたら
             bomb.update(screen)
