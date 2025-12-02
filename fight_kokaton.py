@@ -162,6 +162,10 @@ class Explosion:
     爆弾エフェクト追加
     """
     def __init__(self, bomb: "Bomb"):
+        """
+        引数に基づき爆発エフェクトSurfaceを生成する
+        引数1 bomb：爆発エフェクトを表示する爆弾（Bombインスタンス）
+        """
         self.img = pg.image.load("fig/explosion.gif")
         flip = pg.transform.flip(self.img, True, True)
         self.rct = self.img.get_rect()
