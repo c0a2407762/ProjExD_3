@@ -162,15 +162,16 @@ class Explosion:
     爆弾エフェクト追加
     """
     def __init__(self, bomb: "Bomb"):
-        self.img = pg.image.load("fig/explosion.png")
-        fliplr = pg.transform.flip(self.img, True, True)
+        self.img = pg.image.load("fig/explosion.gif")
+        flip = pg.transform.flip(self.img, True, True)
         self.rct = self.img.get_rect()
         self.rct.center = bomb.rct.center
         self.life = 5  # 表示時間
 
     def update(self, screen: pg.Surface):
         self.life -= 1
-        if self.left == True:
+        if self.life > 0:
+            self.img = pg.transform.flip(self.img, True, True)
             screen.blit(self.img, self.rct)
 
 def main():
